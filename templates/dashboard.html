@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>PhantomVault Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+```
+<h1>Welcome, {{ username }}</h1>
+<h3>Submit a Cyber Crime Complaint</h3>
+
+<form method="POST" action="/submit">
+
+    <label>Select Complaint Type</label>
+    <select name="category" required>
+        <option value="">-- Choose Category --</option>
+        <option value="Phishing">Phishing</option>
+        <option value="Online Fraud">Online Fraud</option>
+        <option value="Fake Social Media Account">Fake Social Media Account</option>
+        <option value="Cyber Harassment">Cyber Harassment</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <textarea name="complaint" placeholder="Describe what happened..." required></textarea>
+
+    <button type="submit">Submit Complaint</button>
+</form>
+
+<br>
+
+<a href="/my_complaints">View My Complaints</a>
+<br><br>
+<a href="/logout">Logout</a>
+```
+
+</div>
+
+</body>
+</html>

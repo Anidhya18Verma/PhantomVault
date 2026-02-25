@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>My Complaints - PhantomVault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>My Submitted Complaints</h1>
+
+{% if complaints %}
+
+```
+{% for c in complaints %}
+    <div style="border:1px solid #00ffe1; padding:12px; margin:15px; text-align:left;">
+
+        <b>Case ID:</b> {{ c['case_id'] }} <br>
+        <b>Category:</b> {{ c['category'] }} <br>
+        <b>Status:</b> {{ c['status'] }} <br>
+        <b>Date & Time:</b> {{ c['timestamp'] }} <br><br>
+
+        <b>Description:</b><br>
+        {{ c['complaint'] }}
+
+    </div>
+{% endfor %}
+```
+
+{% else %} <p>No complaints submitted yet.</p>
+{% endif %}
+
+<br>
+<a href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Admin Panel - PhantomVault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>PhantomVault Admin Panel</h1>
+
+```
+{% for c in complaints %}
+<div style="border:2px solid cyan; padding:15px; margin:20px; text-align:left; background-color:#0a0f1c;">
+
+    <h3>Case ID: {{ c['case_id'] }}</h3>
+    <p><b>User:</b> {{ c['username'] }}</p>
+    <p><b>Category:</b> {{ c['category'] }}</p>
+    <p><b>Status:</b> {{ c['status'] }}</p>
+    <p><b>Date:</b> {{ c['timestamp'] }}</p>
+
+    <p><b>Complaint:</b><br>{{ c['complaint'] }}</p>
+
+    <form method="POST" action="/update_status/{{ c['id'] }}">
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="Investigating">Investigating</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        <button type="submit">Update Status</button>
+    </form>
+
+</div>
+{% endfor %}
+
+<a href="/dashboard">Back to Dashboard</a>
+```
+
+</div>
+
+</body>
+</html>
